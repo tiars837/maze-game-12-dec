@@ -1,0 +1,48 @@
+/* Emberwick page shell: a dark room, the game canvas centred and letterboxed. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #05060f radial-gradient(1200px 700px at 50% 42%, #141a33 0%, #05060f 70%);
+  color: #cfd6f2;
+  font-family: Georgia, "Times New Roman", serif;
+  overflow: hidden;
+}
+#stage {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+}
+#game {
+  width: min(1280px, 98vw, calc((100vh - 64px) * 1.6));
+  aspect-ratio: 1280 / 800;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(212, 175, 105, 0.28), 0 0 90px rgba(255, 176, 84, 0.10);
+  background: #0a0d1f;
+  touch-action: none;
+  cursor: crosshair;
+}
+#hint {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: #8b93b8;
+  text-align: center;
+  user-select: none;
+}
+/* Short windows get the whole stage: the maze is the page. */
+@media (max-height: 820px) {
+  #stage { padding: 0; gap: 0; }
+  #hint { display: none; }
+  #game {
+    width: min(1280px, 100vw, calc(100vh * 1.6));
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
